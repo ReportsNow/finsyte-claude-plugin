@@ -83,7 +83,7 @@ The balance of a summary account including its children. `FSN.GLAccountBalance` 
 
 ## Budget functions
 
-> **Never negate a budget figure.** The budget functions use no debit/credit logic: budget revenue and a profitable budget net income both come back positive. Negating a budget revenue line turns +$24M into −$24M on a chart. The negation rules in *Signs* apply to actuals only.
+> **Never negate a budget figure.** The budget functions use no debit/credit logic: budget revenue and a profitable budget net income both come back positive. Negating a budget revenue line turns 24 million of revenue into minus 24 million on a chart. The negation rules in *Signs* apply to actuals only.
 
 ### FSN.BudgetAccountBalance
 
@@ -224,7 +224,7 @@ All three return tables that spill.
 | `FSN.SavedSearch` | Search*, Omit Header, Skip, Take. The search's ID (`customsearch_…`) or unique name |
 | `FSN.Dataset` | Dataset*, Omit Header, Skip, Take. The dataset's name, or its ID when the name isn't unique |
 
-- SuiteQL is Oracle-flavored: use `FETCH FIRST n ROWS ONLY`, not `LIMIT`.
+- SuiteQL is Oracle-flavored: `LIMIT` isn't accepted. To cap the rows, use Oracle's row-limiting clause, which ends in `ROWS ONLY`, or the Take argument.
 - `FSN.SavedSearch` needs the Finsyte SuiteApp, deployed once by an administrator from Help › Preferences › SuiteApp Deploy. If the function reports it's unavailable, that deployment is the first thing to check. Search IDs are listed under Data Retrieval › From List › Saved Searches, or in NetSuite under Reports › Saved Searches.
 - **Registered saved searches.** In Help › Preferences › Saved Search Filters a user picks a search, chooses fields to filter on, and names the function; Finsyte registers it as `FSN.SavedSearch.<Name>` with one argument per filter. Names and argument orders are specific to each company, so use one only if the user names it or it already appears in the workbook. A blank argument skips that filter; `^` gives several values; a date filter takes a start and an end argument, with `-1` as the start meaning since inception; list values (Subsidiary, Location, Department, Class) are matched by name and also accept `mine` and `mine and descendants`. A value from Excel replaces the search's own criterion for that run; the saved search in NetSuite isn't changed. New or edited registrations need an Excel restart, and renaming one breaks formulas that use the old name.
 
